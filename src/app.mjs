@@ -12,7 +12,8 @@ import expressLayouts from 'express-ejs-layouts';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import heroRoutes from './routes/heroRoutes.mjs';
-
+import session from 'express-session';
+import authRoutes from './routes/authRoutes.mjs';
 
 const app = express();
 const __filename = fileURLToPath(import.meta.url);
@@ -33,7 +34,13 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+app.use(session({
+    secret: 'ClaveSecretaGrupo14',
+    resave: false,
+    saveUninitialized: false
+}));
 app.use('/api', heroRoutes);
+app.use('/api', authRoutes);
 
 // Rutas de pruebas para ver que todo esta funcionando(no me odie por mis errores profe)
 
@@ -46,6 +53,13 @@ app.get('/', (req,res) => {
 })
 
 dbConnection(); // Deberia conectar a la base de datos, o no?
+
+app.use('/api', authRoutes);
+app.use('/', heroRoutes);
+
+app.get('/', (req, res) => {
+    res.redirect('/api/heroes');
+});
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {

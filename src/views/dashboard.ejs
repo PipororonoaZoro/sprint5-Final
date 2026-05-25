@@ -1,16 +1,53 @@
-<h2>Panel de Superhéroes</h2>
-<p>Aqui tienes la lista de personajes recuperados de la base de datos.</p>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Superhéroes - Grupo 14</title>
+    <style>
+        body { font-family: Arial, Helvetica, sans-serif; background: #f4f4f9; color: #333; margin: 0; padding: 20px; }
+        header { background: #2c3e50; color: white; padding: 15px; border-radius: 5px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; }
+        header h1 { margin: 0; font-size: 24px; }
+        .btn { padding: 8px 12px; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; font-weight: bold; font-size: 14px; }
+        .btn-add { background: #27ae60; color: white; }
+        .btn-edit { background: #2980b9; color: white; margin-right: 5px; }
+        .btn-delete { background: #c0392b; color: white; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px,1fr)); gap: 15px; margin-top: 20px; }
+        .card { border: 1px solid #ccc; padding: 15px; border-radius: 8px; background: #fff; box-shadow: 0 2px 4px rgba(0,0,0,0.05); display: flex; flex-direction: column; justify-content: space-between; }
+        .actions { margin-top: 15px; display: flex; justify-content: flex-end; }
+    </style>
+</head>
+<body>
+    <header>
+        <div>
+            <h1>Panel de Superhéroes</h1>
+            <p style="margin: 5px 0 0 0; font-size: 14px; color: #bdc3c7;">Colección: Grupo 14</p>
+        </div>
+        <a href="/api/heroes/nuevo" class="btn btn-add">+ Agregar Héroe</a>
+    </header>
 
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px;"><% heroes.forEach(hero => { %>
-    <div style="border: 1px solid #ccc; padding: 10px; border-radius: 5px; background-color: #f9f9f9;">
-        <h3><%= hero.nombreSuperheroe %></h3>
-        <p><strong>Identidad:</strong> <%= hero.nombreReal %></p>
-        <p><strong>Origen:</strong> <%= hero.planetaOrigen %></p>
-        <p><strong>Poderes:</strong> <%= hero.poderes.join(', ') %></p>
-    </div>
-    <% }) %>
-</div>
-
-<% if (heroes.length ===0) { %>
-    <p>No se encontraron héroes en la base de datos. Sumate y agrega el primero</p>
-<% } %>
+    <main>
+        <% if (heroes && heroes.length > 0) { %>
+            <div class="grid">
+                <% heroes.forEach(hero => { %>
+                    <div class="card">
+                        <div>
+                            <h3 style="color: #2c3e50; margin-top: 0;"><%= hero.nombreSuperheroe %></h3>
+                            <p><strong>Identidad Real:</strong> <%= hero.nombreReal %></p>
+                            <p><strong>Planeta:</strong> <%= hero.planetaOrigen || 'Desconocido' %></p>
+                            <p><strong>Poderes</strong> <%= (hero.poderes && hero.poderes.length >0) ? hero.poderes.join(', ') : 'Ninguno' %></p>
+                        </div>
+                        
+                        <div class="actions">
+                            <a href="/api/heroes/editar/<%= hero._id %>" class="btn btn-edit">Editar</a>
+                            <a href="/api/heroes/eliminar/<%= hero._id %>" class="btn btn-delete" onclick="return confirm('¿Seguro querés eliminar a este héroe')">Eliminar</a>
+                        </div>
+                    </div>
+                <% }); %>
+            </div>
+        <% } else { %>
+            <p>No hay héroes en la colección.</p>
+        <% } %>
+    </main>
+</body>
+</html>
