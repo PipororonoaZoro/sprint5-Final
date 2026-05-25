@@ -70,3 +70,14 @@ export const updateHero = async (req, res) => {
         res.status(500).send('Error al intentar actualizar');
     }
 };
+
+export const deleteHero = async (req, res) => {
+    try {
+        await Superhero.findByIdAndDelete(req.params.id);
+        res.redirect('/api/heroes');
+    }
+    catch (error) {
+        console.error('Error al eliminar heroe:', error);
+        res.status(500).send('Error al intentar eliminar cualquier personaje');
+    }
+};
