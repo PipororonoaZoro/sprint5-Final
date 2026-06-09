@@ -2,52 +2,84 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Panel de Superhéroes - Grupo 14</title>
+    <title>Dashboard de Países Hispanohablantes</title>
     <style>
-        body { font-family: Arial, Helvetica, sans-serif; background: #f4f4f9; color: #333; margin: 0; padding: 20px; }
-        header { background: #2c3e50; color: white; padding: 15px; border-radius: 5px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; }
-        header h1 { margin: 0; font-size: 24px; }
-        .btn { padding: 8px 12px; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; font-weight: bold; font-size: 14px; }
-        .btn-add { background: #27ae60; color: white; }
-        .btn-edit { background: #2980b9; color: white; margin-right: 5px; }
-        .btn-delete { background: #c0392b; color: white; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px,1fr)); gap: 15px; margin-top: 20px; }
-        .card { border: 1px solid #ccc; padding: 15px; border-radius: 8px; background: #fff; box-shadow: 0 2px 4px rgba(0,0,0,0.05); display: flex; flex-direction: column; justify-content: space-between; }
-        .actions { margin-top: 15px; display: flex; justify-content: flex-end; }
+        body { font-family: Arial, sans-serif; background: #f8f9fa; margin: 0; padding: 0; }
+        .navbar { background: #2c3e50; color: white; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; }
+        .navbar h2 { margin: 0; font-size: 20px; }
+        .navbar a { color: white; text-decoration: none; font-weight: bold; background: #27ae60; padding: 8px 15px; border-radius: 4px; }
+        .container { padding: 30px; min-height: 70vh; }
+        table { width: 100%; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        th, td { padding: 12px 15px; text-align: left; border-bottom: 1px solid #eec; }
+        th { background: #34495e; color: white; }
+        .total-row { background: #eaeded; font-weight: bold; border-top: 2px solid #34495e; }
+        .btn-sync { background: #2980b9; color: white; padding: 8px 15px; border-radius: 4px; text-decoration: none; font-weight: bold; }
+        .btn-del { color: #c0392b; text-decoration: none; font-weight: bold; }
+        footer { background: #2c3e50; color: #bdc3c7; text-align: center; padding: 15px; font-size: 14px; position: relative; bottom: 0; width: 100%; box-sizing: border-box; }
     </style>
 </head>
 <body>
-    <header>
-        <div>
-            <h1>Panel de Superhéroes</h1>
-            <p style="margin: 5px 0 0 0; font-size: 14px; color: #bdc3c7;">Colección: Grupo 14</p>
-        </div>
-        <a href="/api/heroes/nuevo" class="btn btn-add">+ Agregar Héroe</a>
-    </header>
 
-    <main>
-        <% if (heroes && heroes.length > 0) { %>
-            <div class="grid">
-                <% heroes.forEach(hero => { %>
-                    <div class="card">
-                        <div>
-                            <h3 style="color: #2c3e50; margin-top: 0;"><%= hero.nombreSuperheroe %></h3>
-                            <p><strong>Identidad Real:</strong> <%= hero.nombreReal %></p>
-                            <p><strong>Planeta:</strong> <%= hero.planetaOrigen || 'Desconocido' %></p>
-                            <p><strong>Poderes</strong> <%= (hero.poderes && hero.poderes.length >0) ? hero.poderes.join(', ') : 'Ninguno' %></p>
-                        </div>
-                        
-                        <div class="actions">
-                            <a href="/api/heroes/editar/<%= hero._id %>" class="btn btn-edit">Editar</a>
-                            <a href="/api/heroes/eliminar/<%= hero._id %>" class="btn btn-delete" onclick="return confirm('¿Seguro querés eliminar a este héroe')">Eliminar</a>
-                        </div>
-                    </div>
-                <% }); %>
+    <div class="navbar">
+        <h2>Sistema de Gestión de Países - Hispanohablantes</h2>
+        <div>
+            <a href="/api/paises/sync" class="btn-sync" style="margin-right: 10px;">🔄 Sincronizar API Externa</a>
+            <a href="/api/paises/nuevo">+ Agregar País</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <h1>Listado Oficial de Países</h1>
+        
+        <% if (countries.length === 0) { %>
+            <div style="background: #eef2f3; padding: 20px; border-radius: 4px; text-align: center;">
+                <p>No hay países guardados en MongoDB Atlas. Hacé clic en el botón de arriba para sincronizar con la API externa.</p>
             </div>
         <% } else { %>
-            <p>No hay héroes en la colección.</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nombre Oficial</th>
+                        <th>Capital</th>
+                        <th>Área (km²)</th>
+                        <th>Población Total</th>
+                        <th>Coeficiente Gini</th>
+                        <th>Creador</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% countries.forEach(country => { %>
+                        <tr>
+                            <td><%= country.name.official %></td>
+                            <td><%= country.capital.join(', ') %></td>
+                            <td><%= country.area.toLocaleString() %> km²</td>
+                            <td><%= country.population.toLocaleString() %> hab.</td>
+                            <td><%= country.gini ? country.gini : 'N/A' %></td>
+                            <td><span style="color:#7f8c8d; font-size: 13px;"><%= country.creador %></span></td>
+                            <td>
+                                <a href="/api/paises/eliminar/<%= country._id %>" class="btn-del" onclick="return confirm('¿Eliminar este país?')">Eliminar</a>
+                            </td>
+                        </tr>
+                    <% }) %>
+
+                    <tr class="total-row">
+                        <td>TOTALES / PROMEDIOS</td>
+                        <td>-</td>
+                        <td><%= totales.area.toLocaleString() %> km²</td>
+                        <td><%= totales.population.toLocaleString() %> hab.</td>
+                        <td>Promedio: <%= totales.gini %></td>
+                        <td>-</td>
+                        <td>-</td>
+                    </tr>
+                </tbody>
+            </table>
         <% } %>
-    </main>
+    </div>
+
+    <footer>
+        Desarrollado para el Práctico Final de Node.js - Comisión Cohorte 5 - Año 2026.
+    </footer>
+
 </body>
 </html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar País</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f4f9; margin: 0; padding: 0; }
+        .navbar { background: #2c3e50; color: white; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; }
+        .navbar h2 { margin: 0; font-size: 20px; }
+        .navbar a { color: white; text-decoration: none; font-weight: bold; background: #7f8c8d; padding: 8px 15px; border-radius: 4px; }
+        .box { max-width: 600px; margin: 40px auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        h2 { color: #2c3e50; margin-top: 0; border-bottom: 2px solid #ecf0f1; padding-bottom: 10px; }
+        .error-panel { background: #f8d7da; color: #721c24; padding: 15px; border-radius: 4px; margin-bottom: 20px; border: 1px solid #f5c6cb; }
+        .error-panel ul { margin: 5px 0 0 20px; padding: 0; }
+        .form-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 6px; font-weight: bold; color: #34495e; }
+        input { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 4px; box-sizing: border-box; font-size: 14px; }
+        .btn-submit { background: #2980b9; color: white; padding: 14px; border: none; border-radius: 4px; width: 100%; font-size: 16px; cursor: pointer; font-weight: bold; }
+        footer { text-align: center; color: #bdc3c7; font-size: 13px; margin-top: 40px; padding: 20px; background: #2c3e50; }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <h2>Sistema de Gestión de Países</h2>
+        <a href="/api/paises">⬅ Volver al Listado</a>
+    </div>
+
+    <div class="box">
+        <h2>Modificar Datos de: <%= formData.nombreOfficial %></h2>
+
+        <% if (errors && errors.length > 0) { %>
+            <div class="error-panel">
+                <strong>⚠️ Por favor corrija los siguientes errores:</strong>
+                <ul>
+                    <% errors.forEach(err => { %>
+                        <li><%= err %></li>
+                    <% }) %>
+                </ul>
+            </div>
+        <% } %>
+
+        <form action="/api/paises/editar/<%= formData.id %>" method="POST">
+            
+            <div class="form-group">
+                <label>Nombre Oficial del País:</label>
+                <input type="text" name="nombreOfficial" value="<%= formData.nombreOfficial || '' %>">
+            </div>
+
+            <div class="form-group">
+                <label>Capital(es):</label>
+                <input type="text" name="capital" value="<%= formData.capital || '' %>">
+            </div>
+
+            <div class="form-group">
+                <label>Área Territorial (km²):</label>
+                <input type="number" name="area" step="any" value="<%= formData.area || '' %>">
+            </div>
+
+            <div class="form-group">
+                <label>Población Total:</label>
+                <input type="number" name="population" value="<%= formData.population || '' %>">
+            </div>
+
+            <div class="form-group">
+                <label>Coeficiente de Gini:</label>
+                <input type="number" name="gini" step="any" value="<%= formData.gini || '' %>">
+            </div>
+
+            <button type="submit" class="btn-submit">💾 Guardar Cambios Actualizados</button>
+        </form>
+    </div>
+
+    <footer>
+        Desarrollado para el Práctico Final de Node.js - Comisión Cohorte 5.
+    </footer>
+
+</body>
+</html>
