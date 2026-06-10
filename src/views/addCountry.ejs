@@ -2,43 +2,35 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Agregar Nuevo País</title>
+    <title>Alta de País</title>
     <style>
-        body { font-family: Arial, sans-serif; background: #f4f4f9; margin: 0; padding: 0; }
-        .navbar { background: #2c3e50; color: white; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; }
-        .navbar h2 { margin: 0; font-size: 20px; }
-        .navbar a { color: white; text-decoration: none; font-weight: bold; background: #7f8c8d; padding: 8px 15px; border-radius: 4px; }
-        .box { max-width: 600px; margin: 40px auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
-        h2 { color: #2c3e50; margin-top: 0; border-bottom: 2px solid #ecf0f1; padding-bottom: 10px; }
-        
-        /* Panel de errores estilo ANSES/Formulario robusto */
-        .error-panel { background: #f8d7da; color: #721c24; padding: 15px; border-radius: 4px; margin-bottom: 20px; border: 1px solid #f5c6cb; }
-        .error-panel ul { margin: 5px 0 0 20px; padding: 0; }
-        
-        .form-group { margin-bottom: 20px; }
-        label { display: block; margin-bottom: 6px; font-weight: bold; color: #34495e; }
-        input { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 4px; box-sizing: border-box; font-size: 14px; }
-        input:focus { border-color: #3498db; outline: none; }
-        .help-text { font-size: 12px; color: #7f8c8d; margin-top: 4px; }
-        
-        .btn-submit { background: #27ae60; color: white; padding: 14px; border: none; border-radius: 4px; width: 100%; font-size: 16px; cursor: pointer; font-weight: bold; transition: background 0.2s; }
-        .btn-submit:hover { background: #219150; }
-        footer { text-align: center; color: #7f8c8d; font-size: 13px; margin-top: 40px; padding: 20px; background: #2c3e50; color: #bdc3c7; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background-color: #f4f6f9; margin: 0; padding: 0; }
+        .header-nav { background-color: #1e293b; color: #fff; padding: 15px 30px; }
+        .header-nav a { color: #fff; text-decoration: none; font-size: 14px; font-weight: bold; }
+        .card-form { max-width: 500px; margin: 40px auto; background-color: #fff; padding: 30px; border: 1px solid #e2e8f0; border-radius: 6px; }
+        h2 { margin-top: 0; font-size: 20px; color: #0f172a; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px; }
+        .panel-alert { background-color: #fef2f2; border: 1px solid #fca5a5; color: #991b1b; padding: 12px; border-radius: 4px; margin-bottom: 20px; font-size: 14px; }
+        .panel-alert ul { margin: 5px 0 0 20px; padding: 0; }
+        .group-control { margin-bottom: 15px; }
+        .group-control label { display: block; margin-bottom: 5px; font-weight: 500; color: #334155; font-size: 14px; }
+        .group-control input { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 4px; box-sizing: border-box; font-size: 14px; }
+        .group-control input:focus { outline: none; border-color: #0284c7; }
+        .btn-save { background-color: #16a34a; color: #fff; width: 100%; padding: 12px; border: none; border-radius: 4px; font-size: 15px; font-weight: bold; cursor: pointer; }
+        .btn-save:hover { background-color: #15803d; }
     </style>
 </head>
 <body>
 
-    <div class="navbar">
-        <h2>Sistema de Gestión de Países</h2>
-        <a href="/api/paises">⬅ Volver al Listado</a>
+    <div class="header-nav">
+        <a href="/api/paises">⬅ Volver al Tablero</a>
     </div>
 
-    <div class="box">
-        <h2>Añadir País Hispanohablante Manualmente</h2>
+    <div class="card-form">
+        <h2>Agregar País de Forma Manual</h2>
 
         <% if (errors && errors.length > 0) { %>
-            <div class="error-panel">
-                <strong style="font-size: 15px;">⚠️ No se pudo guardar el formulario:</strong>
+            <div class="panel-alert">
+                <strong>No se pudo guardar el formulario:</strong>
                 <ul>
                     <% errors.forEach(err => { %>
                         <li><%= err %></li>
@@ -48,41 +40,34 @@
         <% } %>
 
         <form action="/api/paises/nuevo" method="POST">
-            
-            <div class="form-group">
-                <label for="nombreOfficial">Nombre Oficial del País:</label>
-                <input type="text" id="nombreOfficial" name="nombreOfficial" value="<%= formData.nombreOfficial || '' %>" placeholder="Ej: República Argentina">
+            <div class="group-control">
+                <label>Nombre Oficial:</label>
+                <input type="text" name="nombreOfficial" value="<%= formData.nombreOfficial || '' %>" placeholder="Ej: República de Chile">
             </div>
 
-            <div class="form-group">
-                <label for="capital">Capital(es):</label>
-                <input type="text" id="capital" name="capital" value="<%= formData.capital || '' %>" placeholder="Ej: Buenos Aires">
-                <div class="help-text">Si son varias, separalas por comas.</div>
+            <div class="group-control">
+                <label>Capital:</label>
+                <input type="text" name="capital" value="<%= formData.capital || '' %>" placeholder="Ej: Santiago">
             </div>
 
-            <div class="form-group">
-                <label for="area">Área Territorial (km²):</label>
-                <input type="number" id="area" name="area" step="any" value="<%= formData.area || '' %>" placeholder="Ej: 2780400">
+            <div class="group-control">
+                <label>Área (km²):</label>
+                <input type="number" name="area" step="any" value="<%= formData.area || '' %>" placeholder="Ej: 756102">
             </div>
 
-            <div class="form-group">
-                <label for="population">Población Total:</label>
-                <input type="number" id="population" name="population" value="<%= formData.population || '' %>" placeholder="Ej: 45376763">
+            <div class="group-control">
+                <label>Población Total:</label>
+                <input type="number" name="population" value="<%= formData.population || '' %>" placeholder="Ej: 19458000">
             </div>
 
-            <div class="form-group">
-                <label for="gini">Coeficiente de Gini (Opcional):</label>
-                <input type="number" id="gini" name="gini" step="any" value="<%= formData.gini || '' %>" placeholder="Ej: 42.9">
-                <div class="help-text">Dejar vacío si el país no registra este índice.</div>
+            <div class="group-control">
+                <label>Coeficiente Gini (Opcional):</label>
+                <input type="number" name="gini" step="any" value="<%= formData.gini || '' %>" placeholder="Ej: 44.9">
             </div>
 
-            <button type="submit" class="btn-submit">💾 Guardar País en MongoDB Atlas</button>
+            <button type="submit" class="btn-save">Guardar en Base de Datos</button>
         </form>
     </div>
-
-    <footer>
-        Desarrollado para el Práctico Final de Node.js - Comisión Cohorte 5.
-    </footer>
 
 </body>
 </html>

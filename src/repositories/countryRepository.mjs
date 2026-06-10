@@ -1,7 +1,7 @@
 import Country from '../models/countryModel.mjs';
 
 class CountryRepository {
-    async getAll() {
+    async getALL () {
         return await Country.find();
     }
 
@@ -9,26 +9,21 @@ class CountryRepository {
         return await Country.findById(id);
     }
 
-    // Corregimos las opciones de actualización para las versiones nuevas de Mongoose
-    async upsert(countryData) {
-        return await Country.findOneAndUpdate(
-            { "name.official": countryData.name.official },
-            countryData,
-            { upsert: true, returnDocument: 'after' } // <-- Cambiado aquí para eliminar el Warning
-        );
+    async create(data) {
+        const nuevoPais = new Country(data);
+        return await nuevoPais.save();
     }
 
-    async create(countryData) {
-        const nuevo = new Country(countryData);
-        return await nuevo.save();
-    }
-
-    async update(id, countryData) {
-        return await Country.findByIdAndUpdate(id, countryData, { returnDocument: 'after' }); // <-- Cambiado aquí también
+    async update(id, data) {
+        return await Country.findByIdAndUpdate(id, data, { returnDocument: 'after' });
     }
 
     async delete(id) {
         return await Country.findByIdAndDelete(id);
+    }
+
+    async upsert(data) {
+        return await Country.findOneAndUpdate({ "name.official": data.name.official }, data, { upsert: true, returnDocument: 'after' });
     }
 }
 
